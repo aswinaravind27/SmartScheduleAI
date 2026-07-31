@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartSchedule AI — Plan Better. Stay on Track. Achieve More.</title>
+  <meta name="description" content="SmartSchedule AI helps you plan your day with rule-based intelligent scheduling, automatic rescheduling, and a clean, focused dashboard." />
+
+  <!-- Fonts: Space Grotesk (display) + Inter (body) + JetBrains Mono (data/time) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ======================================================= -->
+  <!-- TOAST / NOTIFICATION STACK (global, used by app.js)      -->
+  <!-- ======================================================= -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- ======================================================= -->
+  <!-- PAGE 1: LANDING PAGE                                     -->
+  <!-- ======================================================= -->
+  <section id="page-landing" class="page active">
+    <nav class="landing-nav">
+      <div class="landing-nav__inner">
+        <a href="#landing" class="brand" data-nav="landing">
+          <span class="brand__mark"><i class="fa-solid fa-diagram-project"></i></span>
+          <span class="brand__text">SmartSchedule <em>AI</em></span>
+        </a>
+        <div class="landing-nav__links">
+          <a href="#features">Features</a>
+          <a href="#about">About</a>
+        </div>
+        <div class="landing-nav__actions">
+          <button class="btn btn-ghost" data-action="go-auth" data-mode="login">Log in</button>
+          <button class="btn btn-gradient" data-action="go-auth" data-mode="signup">Get Started</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero__glow hero__glow--a"></div>
+      <div class="hero__glow hero__glow--b"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="eyebrow"><i class="fa-solid fa-bolt"></i> Rule-based intelligent scheduling</span>
+          <h1 class="hero__title">SmartSchedule <em>AI</em></h1>
+          <p class="hero__tagline">Plan Better. Stay on Track. Achieve More.</p>
+          <p class="hero__sub">Add your tasks, set priorities and deadlines, and let SmartSchedule AI arrange your day into a conflict-free timeline — then watch it re-arrange itself the moment life gets in the way.</p>
+          <div class="hero__cta">
+            <button class="btn btn-gradient btn-lg" data-action="go-auth" data-mode="signup">
+              Get Started <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-outline-light btn-lg" data-action="go-auth" data-mode="login">
+              I already have an account
+            </button>
+          </div>
+          <div class="hero__stats">
+            <div><strong>0</strong><span>overlapping tasks</span></div>
+            <div><strong>1-click</strong><span>rescheduling</span></div>
+            <div><strong>100%</strong><span>your data, your plan</span></div>
+          </div>
+        </div>
+
+        <!-- Signature visual: a live-looking timeline mockup -->
+        <div class="hero__visual" aria-hidden="true">
+          <div class="glass timeline-card">
+            <div class="timeline-card__head">
+              <span>Today's Timeline</span>
+              <span class="badge-live"><i class="fa-solid fa-circle"></i> optimized</span>
+            </div>
+            <div class="timeline-block" style="--accent: var(--priority-high)">
+              <span class="timeline-block__time">09:00</span>
+              <div class="timeline-block__body">
+                <strong>Client Proposal Review</strong>
+                <small>Work · High priority · 60 min</small>
+              </div>
+            </div>
+            <div class="timeline-block" style="--accent: var(--priority-medium)">
+              <span class="timeline-block__time">10:00</span>
+              <div class="timeline-block__body">
+                <strong>Linear Algebra Revision</strong>
+                <small>Study · Medium priority · 45 min</small>
+              </div>
+            </div>
+            <div class="timeline-block" style="--accent: var(--priority-low)">
+              <span class="timeline-block__time">10:45</span>
+              <div class="timeline-block__body">
+                <strong>Walk / Reset</strong>
+                <small>Personal · Low priority · 20 min</small>
+              </div>
+            </div>
+            <div class="timeline-block timeline-block--ghost" style="--accent: var(--priority-high)">
+              <span class="timeline-block__time">11:05</span>
+              <div class="timeline-block__body">
+                <strong>Team Standup</strong>
+                <small>Meeting · High priority · 30 min</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FEATURES -->
+    <section id="features" class="section-features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Features</span>
+          <h2>Everything you need to run your day</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="glass feature-card">
+              <div class="feature-card__icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <h3>AI Schedule Generator</h3>
+              <p>A rule-based engine sorts by priority and deadline, then slots tasks into a clean, conflict-free timeline.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="glass feature-card">
+              <div class="feature-card__icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+              <h3>Dynamic Rescheduling</h3>
+              <p>Running late? Simulate a delay and the rest of your day rearranges itself automatically.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="glass feature-card">
+              <div class="feature-card__icon"><i class="fa-solid fa-calendar-days"></i></div>
+              <h3>Daily &amp; Weekly Calendar</h3>
+              <p>See your workload at a glance, color-coded by priority — high, medium, and low.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="glass feature-card">
+              <div class="feature-card__icon"><i class="fa-solid fa-chart-line"></i></div>
+              <h3>Productivity Insights</h3>
+              <p>Track completion rate, pending work, and a simple productivity score over time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section-about">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="eyebrow">About</span>
+            <h2>Built for people juggling more than one kind of day</h2>
+            <p class="text-muted-2">SmartSchedule AI blends study, work, meetings, and personal time into a single, honest timeline. Instead of a black-box AI, it uses a transparent, rule-based algorithm — priority first, deadlines respected, no double-booking — so you always understand why your day looks the way it does.</p>
+            <ul class="about-list">
+              <li><i class="fa-solid fa-check"></i> Firebase Authentication keeps your account secure</li>
+              <li><i class="fa-solid fa-check"></i> Firestore syncs your tasks in real time</li>
+              <li><i class="fa-solid fa-check"></i> Works on desktop and mobile, dark by default</li>
+            </ul>
+            <button class="btn btn-gradient" data-action="go-auth" data-mode="signup">Get Started <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div class="col-lg-6">
+            <div class="glass about-card">
+              <div class="about-card__row">
+                <i class="fa-solid fa-layer-group"></i>
+                <div><strong>Priority-first sorting</strong><small>High → Medium → Low, then by deadline</small></div>
+              </div>
+              <div class="about-card__row">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <div><strong>Zero overlaps</strong><small>Every task gets its own protected slot</small></div>
+              </div>
+              <div class="about-card__row">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div><strong>Graceful delays</strong><small>One click shifts the rest of the day forward</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <div class="container landing-footer__inner">
+        <span>© <span id="year"></span> SmartSchedule AI — a prototype for intelligent daily planning.</span>
+        <button class="btn btn-gradient btn-sm" data-action="go-auth" data-mode="signup">Get Started</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- PAGE 2: LOGIN / SIGNUP                                   -->
+  <!-- ======================================================= -->
+  <section id="page-auth" class="page">
+    <div class="auth-screen">
+      <div class="hero__glow hero__glow--a"></div>
+      <a href="#landing" class="auth-back" data-nav="landing"><i class="fa-solid fa-arrow-left"></i> Back to home</a>
+      <div class="glass auth-card">
+        <div class="brand brand--center">
+          <span class="brand__mark"><i class="fa-solid fa-diagram-project"></i></span>
+          <span class="brand__text">SmartSchedule <em>AI</em></span>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-tab="login">Log in</button>
+          <button class="auth-tab" data-auth-tab="signup">Sign up</button>
+        </div>
+
+        <div id="auth-error" class="auth-error d-none"></div>
+
+        <!-- LOGIN FORM -->
+        <form id="form-login" class="auth-form active" novalidate>
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" id="login-email" placeholder="you@example.com" required>
+            <label for="login-email">Email address</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="password" class="form-control" id="login-password" placeholder="Password" required minlength="6">
+            <label for="login-password">Password</label>
+          </div>
+          <button type="submit" class="btn btn-gradient w-100 btn-lg">
+            <span class="btn-label">Log in</span>
+          </button>
+          <p class="auth-switch">New here? <button type="button" data-auth-tab="signup">Create an account</button></p>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="form-signup" class="auth-form" novalidate>
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="signup-name" placeholder="Your name" required>
+            <label for="signup-name">Full name</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" id="signup-email" placeholder="you@example.com" required>
+            <label for="signup-email">Email address</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="password" class="form-control" id="signup-password" placeholder="Password" required minlength="6">
+            <label for="signup-password">Password (min. 6 characters)</label>
+          </div>
+          <button type="submit" class="btn btn-gradient w-100 btn-lg">
+            <span class="btn-label">Create account</span>
+          </button>
+          <p class="auth-switch">Already have an account? <button type="button" data-auth-tab="login">Log in</button></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- APP SHELL: Dashboard / Add Task / Schedule / Calendar /  -->
+  <!-- Notifications / Productivity / Settings                 -->
+  <!-- ======================================================= -->
+  <section id="page-app" class="page app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand brand--sidebar">
+        <span class="brand__mark"><i class="fa-solid fa-diagram-project"></i></span>
+        <span class="brand__text">SmartSchedule <em>AI</em></span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-nav__item active" data-view="dashboard">
+          <i class="fa-solid fa-grid-2"></i><span>Dashboard</span>
+        </button>
+        <button class="sidebar-nav__item" data-view="addtask">
+          <i class="fa-solid fa-circle-plus"></i><span>Add Task</span>
+        </button>
+        <button class="sidebar-nav__item" data-view="schedule">
+          <i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Schedule</span>
+        </button>
+        <button class="sidebar-nav__item" data-view="calendar">
+          <i class="fa-solid fa-calendar-days"></i><span>Calendar</span>
+        </button>
+        <button class="sidebar-nav__item" data-view="notifications">
+          <i class="fa-solid fa-bell"></i><span>Notifications</span>
+          <span class="sidebar-badge d-none" id="notif-badge">0</span>
+        </button>
+        <button class="sidebar-nav__item" data-view="productivity">
+          <i class="fa-solid fa-chart-pie"></i><span>Productivity</span>
+        </button>
+        <button class="sidebar-nav__item" data-view="settings">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </button>
+      </nav>
+      <button class="sidebar-logout" id="btn-logout">
+        <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+      </button>
+    </aside>
+
+    <!-- MOBILE TOPBAR -->
+    <header class="mobile-topbar">
+      <button id="btn-menu" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="brand">
+        <span class="brand__mark"><i class="fa-solid fa-diagram-project"></i></span>
+        <span class="brand__text">SmartSchedule</span>
+      </div>
+      <button id="btn-notif-mobile" aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
+    </header>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="view active" id="view-dashboard">
+        <div class="view-topbar">
+          <div>
+            <h1 id="dashboard-welcome">Welcome back</h1>
+            <p class="text-muted-2">Here's what your day looks like.</p>
+          </div>
+          <button class="btn btn-gradient" data-view="addtask">
+            <i class="fa-solid fa-circle-plus"></i> Quick Add Task
+          </button>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="glass stat-card">
+              <span class="stat-card__label">Today's tasks</span>
+              <span class="stat-card__value" id="stat-today">0</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="glass stat-card">
+              <span class="stat-card__label">Upcoming</span>
+              <span class="stat-card__value" id="stat-upcoming">0</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="glass stat-card">
+              <span class="stat-card__label">Completed</span>
+              <span class="stat-card__value" id="stat-completed">0</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="glass stat-card">
+              <span class="stat-card__label">Productivity score</span>
+              <span class="stat-card__value" id="stat-score">0<small>/100</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="glass panel">
+              <div class="panel__head">
+                <h2>Today's Schedule</h2>
+                <button class="btn btn-outline-light btn-sm" data-view="schedule">Open generator <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div id="dashboard-today-list" class="task-list">
+                <p class="empty-state">No tasks scheduled for today yet. <button class="link-btn" data-view="addtask">Add one</button></p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="glass panel">
+              <div class="panel__head">
+                <h2>Upcoming Tasks</h2>
+              </div>
+              <div id="dashboard-upcoming-list" class="task-list">
+                <p class="empty-state">Nothing on the horizon yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ADD TASK ============ -->
+      <section class="view" id="view-addtask">
+        <div class="view-topbar">
+          <div>
+            <h1>Add Task</h1>
+            <p class="text-muted-2">Give SmartSchedule AI what it needs to plan around this.</p>
+          </div>
+        </div>
+        <div class="glass panel panel--form">
+          <form id="form-task">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Task title</label>
+                <input type="text" class="form-control" id="task-title" placeholder="e.g. Finish physics assignment" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" id="task-description" rows="3" placeholder="Optional details..."></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Category</label>
+                <select class="form-select" id="task-category">
+                  <option value="Study">Study</option>
+                  <option value="Work">Work</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Meeting">Meeting</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Priority</label>
+                <select class="form-select" id="task-priority">
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Deadline</label>
+                <input type="datetime-local" class="form-control" id="task-deadline" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Estimated duration (minutes)</label>
+                <input type="number" class="form-control" id="task-duration" min="5" step="5" value="30" required>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-gradient btn-lg">
+                <i class="fa-solid fa-floppy-disk"></i> Save Task
+              </button>
+              <span id="task-save-msg" class="save-msg"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ AI SCHEDULE GENERATOR ============ -->
+      <section class="view" id="view-schedule">
+        <div class="view-topbar">
+          <div>
+            <h1>AI Schedule Generator</h1>
+            <p class="text-muted-2">Sorts by priority and deadline, then fits everything into a conflict-free timeline.</p>
+          </div>
+          <div class="view-topbar__actions">
+            <button class="btn btn-outline-light" id="btn-simulate-delay">
+              <i class="fa-solid fa-clock"></i> Simulate Delay
+            </button>
+            <button class="btn btn-gradient" id="btn-generate-schedule">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Schedule
+            </button>
+          </div>
+        </div>
+
+        <div id="schedule-update-banner" class="update-banner d-none">
+          <i class="fa-solid fa-arrows-rotate"></i> Schedule updated automatically.
+        </div>
+
+        <div class="glass panel">
+          <div class="panel__head">
+            <h2>Optimized Timeline</h2>
+            <div class="legend">
+              <span><i class="dot dot--high"></i> High</span>
+              <span><i class="dot dot--medium"></i> Medium</span>
+              <span><i class="dot dot--low"></i> Low</span>
+            </div>
+          </div>
+          <div id="schedule-timeline" class="task-list">
+            <p class="empty-state">Click "Generate Schedule" to build today's timeline from your tasks.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CALENDAR ============ -->
+      <section class="view" id="view-calendar">
+        <div class="view-topbar">
+          <div>
+            <h1>Calendar</h1>
+            <p class="text-muted-2">Your tasks, color-coded by priority.</p>
+          </div>
+          <div class="view-topbar__actions calendar-toggle" role="tablist">
+            <button class="toggle-btn active" data-cal-view="daily">Daily</button>
+            <button class="toggle-btn" data-cal-view="weekly">Weekly</button>
+          </div>
+        </div>
+
+        <div class="glass panel">
+          <div id="calendar-daily" class="calendar-view active">
+            <div id="calendar-daily-list" class="task-list">
+              <p class="empty-state">No tasks for today.</p>
+            </div>
+          </div>
+          <div id="calendar-weekly" class="calendar-view">
+            <div id="calendar-weekly-grid" class="calendar-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ NOTIFICATIONS ============ -->
+      <section class="view" id="view-notifications">
+        <div class="view-topbar">
+          <div>
+            <h1>Notifications</h1>
+            <p class="text-muted-2">Reminders generated from your schedule.</p>
+          </div>
+          <button class="btn btn-outline-light btn-sm" id="btn-clear-notifs">Clear all</button>
+        </div>
+        <div class="glass panel">
+          <div id="notifications-list" class="notif-list">
+            <p class="empty-state">You're all caught up. No notifications right now.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRODUCTIVITY ============ -->
+      <section class="view" id="view-productivity">
+        <div class="view-topbar">
+          <div>
+            <h1>Productivity</h1>
+            <p class="text-muted-2">A quick read on how your time is going.</p>
+          </div>
+        </div>
+        <div class="row g-4 mb-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="glass stat-card">
+              <span class="stat-card__label">Completed</span>
+              <span class="stat-card__value" id="prod-completed">0</span>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="glass stat-card">
+              <span class="stat-card__label">Pending</span>
+              <span class="stat-card__value" id="prod-pending">0</span>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="glass stat-card">
+              <span class="stat-card__label">Completion rate</span>
+              <span class="stat-card__value" id="prod-rate">0<small>%</small></span>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="glass stat-card">
+              <span class="stat-card__label">Productivity score</span>
+              <span class="stat-card__value" id="prod-score">0<small>/100</small></span>
+            </div>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="glass panel panel--center">
+              <h2>Completion</h2>
+              <div class="donut-wrap">
+                <svg viewBox="0 0 120 120" class="donut">
+                  <circle cx="60" cy="60" r="50" class="donut__track"></circle>
+                  <circle cx="60" cy="60" r="50" class="donut__value" id="donut-circle"></circle>
+                </svg>
+                <div class="donut-center">
+                  <strong id="donut-percent">0%</strong>
+                  <small>done</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="glass panel">
+              <h2>Tasks by Category</h2>
+              <div id="category-bars" class="bar-chart"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section class="view" id="view-settings">
+        <div class="view-topbar">
+          <div>
+            <h1>Settings</h1>
+            <p class="text-muted-2">Your profile and preferences.</p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="glass panel">
+              <h2>Profile</h2>
+              <div class="profile-row">
+                <div class="profile-avatar" id="profile-avatar">S</div>
+                <div>
+                  <strong id="profile-name">—</strong>
+                  <small id="profile-email">—</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="glass panel">
+              <h2>Preferences</h2>
+              <div class="settings-row">
+                <div>
+                  <strong>Dark mode</strong>
+                  <small>SmartSchedule AI is dark by default. Toggle to preview light mode.</small>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-darkmode" checked>
+                  <span class="switch__slider"></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div>
+                  <strong>Log out</strong>
+                  <small>Sign out of SmartSchedule AI on this device.</small>
+                </div>
+                <button class="btn btn-outline-light btn-sm" id="btn-logout-settings">Logout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </section>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Firebase config (fill in your own project keys) -->
+  <script type="module" src="firebase-config.js"></script>
+  <!-- Main app logic -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
