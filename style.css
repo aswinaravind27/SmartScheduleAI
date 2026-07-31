@@ -292,7 +292,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ================================================================= */
 /* APP SHELL (Dashboard etc.)                                         */
 /* ================================================================= */
-.app-shell { x min-height: 100vh; }
+.app-shell { min-height: 100vh; }
 
 .sidebar {
   width: var(--sidebar-w); flex-shrink: 0; position: sticky; top: 0; height: 100vh;
