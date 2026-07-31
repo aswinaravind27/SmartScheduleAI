@@ -260,6 +260,11 @@ a { color: inherit; text-decoration: none; }
   background: rgba(255,255,255,0.06); border-color: var(--grad-a); color: var(--text-1);
   box-shadow: 0 0 0 3px rgba(79,124,255,0.2); outline: none;
 }
+option {
+  background-color: var(--bg);
+  color: var(--text-1);
+}
+
 .form-floating > label { color: var(--text-3); }
 .form-floating > .form-control:focus ~ label, .form-floating > .form-control:not(:placeholder-shown) ~ label { color: var(--text-2); }
 ::placeholder { color: var(--text-3); }
