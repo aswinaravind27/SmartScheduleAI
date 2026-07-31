@@ -269,6 +269,20 @@ option {
 .form-floating > .form-control:focus ~ label, .form-floating > .form-control:not(:placeholder-shown) ~ label { color: var(--text-2); }
 ::placeholder { color: var(--text-3); }
 .form-label { color: var(--text-2); font-size: 0.88rem; font-weight: 500; margin-bottom: 0.35rem; }
+/* 1. Fixes the white box behind the floating label text */
+.form-floating > label::after {
+  background-color: transparent !important;
+}
+
+/* 2. Fixes Chrome overriding your dark inputs with a white/blue autofill background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #0a0e1a inset !important;
+  -webkit-text-fill-color: var(--text-1) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
 
 /* Visible keyboard focus everywhere */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
@@ -278,7 +292,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ================================================================= */
 /* APP SHELL (Dashboard etc.)                                         */
 /* ================================================================= */
-.app-shell { display: flex; min-height: 100vh; }
+.app-shell { x min-height: 100vh; }
 
 .sidebar {
   width: var(--sidebar-w); flex-shrink: 0; position: sticky; top: 0; height: 100vh;
